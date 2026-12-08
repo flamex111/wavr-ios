@@ -1,0 +1,20 @@
+name: iOS IPA
+on:
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          ls /Applications | grep -i xcode || true
+      - name: Build unsigned IPA
+        run: scripts/make-ipa.sh
+        env:
+          JOBS: 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: build/*.ipa
